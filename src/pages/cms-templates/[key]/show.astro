@@ -1,0 +1,18 @@
+---
+// Build-only page: renders the show template with aeo.press marker strings.
+// `npm run build` relocates the output to .aeo/cms/{key}/show.html.
+// Astro escapes the text-prop markers; the relocate script un-escapes them.
+import CmsShowTemplate from "../../../cms/CmsShowTemplate.astro";
+import { collections } from "../../../cms/collections.mjs";
+
+export function getStaticPaths() {
+  return Object.keys(collections).map((key) => ({ params: { key } }));
+}
+---
+
+<CmsShowTemplate
+  title="<!-- aeo:title -->"
+  summary="<!-- aeo:summary -->"
+  publishedAt="<!-- aeo:published_at -->"
+  contentHtml="<!-- aeo:content -->"
+/>

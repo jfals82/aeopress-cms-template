@@ -1,0 +1,180 @@
+/* ============================================================
+   cms.css — THE stylesheet for your published CMS pages.
+   Edit this file and watch /  (the CMS preview) live-update.
+   Bundled into /assets/aeo-cms.css by `npm run build`.
+   ============================================================ */
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-subtle: #f6f5f4;
+  --fg: #1a1b1c;
+  --muted: #5b5c5d;
+  --faint: #8a8b8c;
+  --border: #ebebeb;
+  --accent: #2e7bff;
+  --accent-hover: #0058ef;
+  --radius: 8px;
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0e10;
+    --bg-subtle: #141517;
+    --fg: #f2f2f1;
+    --muted: #a3a3a2;
+    --faint: #6e6f70;
+    --border: #242527;
+    --accent: #3a92ff;
+    --accent-hover: #5aa6ff;
+  }
+}
+
+/* --- base ---------------------------------------------------- */
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+img { max-width: 100%; height: auto; border-radius: var(--radius); }
+
+/* --- chrome (header / footer) -------------------------------- */
+
+.site-header,
+main,
+.site-footer {
+  width: min(720px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.site-header nav { display: flex; gap: 16px; }
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+.site-header nav a:hover { color: var(--fg); }
+
+main { padding: 36px 0 64px; }
+
+.site-footer {
+  padding: 20px 0 40px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.site-footer a { color: var(--faint); text-decoration: none; }
+
+/* --- entry (show) pages --------------------------------------- */
+
+.cms-show h1 { font-size: 2.1rem; margin: 0 0 10px; }
+
+.cms-summary { color: var(--muted); font-size: 1.05rem; margin: 0 0 6px; }
+
+.cms-byline { color: var(--faint); font-size: 0.85rem; margin: 0 0 28px; }
+
+/* Markdown-rendered entry body — aeo.press converts entry Markdown to HTML
+   and injects it here, so style plain elements, not custom classes. */
+.cms-content h2 { font-size: 1.45rem; margin: 2.2rem 0 0.6rem; }
+.cms-content h3 { font-size: 1.15rem; margin: 1.8rem 0 0.5rem; }
+.cms-content p { margin: 0 0 1rem; }
+.cms-content ul, .cms-content ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+.cms-content li { margin-bottom: 0.35rem; }
+
+.cms-content blockquote {
+  border-left: 3px solid var(--border);
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: var(--muted);
+}
+
+.cms-content code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.cms-content pre {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+.cms-content pre code { background: none; border: 0; padding: 0; }
+
+.cms-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+.cms-content th, .cms-content td {
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  padding: 8px 12px 8px 0;
+}
+.cms-content th { color: var(--muted); font-weight: 500; }
+
+/* Related-links block aeo.press may append after the content */
+.aeo-related {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.aeo-related h2 { font-size: 1rem; color: var(--muted); }
+.aeo-related ul { list-style: none; padding: 0; }
+.aeo-related li { margin-bottom: 0.35rem; }
+
+/* --- collection index pages ----------------------------------- */
+
+.cms-index h1 { font-size: 1.9rem; margin: 0 0 8px; }
+
+/* aeo.press injects this exact markup for <!-- aeo:entries --> */
+ul.entries { list-style: none; padding: 0; margin: 12px 0 0; }
+ul.entries li { padding: 14px 0; border-bottom: 1px solid var(--border); }
+ul.entries li a {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+ul.entries li a:hover { text-decoration: underline; }
+ul.entries li .summary { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+
+.cms-entries .empty { color: var(--faint); }

@@ -1,0 +1,183 @@
+---
+// The CMS preview hub — the entry point of this project during development.
+// Local only: `npm run build` strips it from the deployable output.
+import "../styles/preview.css";
+import { collections } from "../cms/collections.mjs";
+import { sampleEntries } from "../cms/sample-entries.mjs";
+import { SITE_TITLE } from "../consts";
+
+const entries = Object.entries(collections);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>CMS preview · {SITE_TITLE}</title>
+  </head>
+  <body>
+    <div class="pv-container">
+      <header class="pv-masthead">
+        <p class="pv-eyebrow">aeo.press · local preview</p>
+        <h1>CMS preview</h1>
+        <p>
+          Live previews of every page aeo.press will publish from your CMS
+          templates, filled with sample content. Edits to your templates and
+          stylesheet reload instantly. This hub is local-only — it is stripped
+          from every deploy.
+        </p>
+      </header>
+
+      <div class="pv-banner">
+        <div>
+          <strong>Start here</strong>
+          Open a preview below, then edit
+          <span class="pv-code">src/styles/cms.css</span> — the page updates as
+          you save. Page structure lives in
+          <span class="pv-code">src/cms/CmsShowTemplate.astro</span> and
+          <span class="pv-code">src/cms/CmsIndexTemplate.astro</span>.
+        </div>
+      </div>
+
+      <section>
+        <h2>Collections</h2>
+        <div class="pv-grid">
+          {
+            entries.map(([key, c]) => (
+              <article class="pv-card">
+                <div class="pv-thumb">
+                  <iframe
+                    src={`/cms-preview/${key}/`}
+                    loading="lazy"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    title={`${c.name} preview`}
+                  />
+                  <a href={`/cms-preview/${key}/`} aria-label={`Open ${c.name} index preview`} />
+                </div>
+                <div class="pv-card__body">
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px;">
+                    <h3 style="margin:0; font-size:16px;">{c.name}</h3>
+                    <span class="pv-pill pv-pill--mono">{c.path_pattern}</span>
+                  </div>
+                  <p class="pv-muted" style="margin:6px 0 0;">{c.description}</p>
+                  <div class="pv-links">
+                    <a class="pv-btn pv-btn--primary" href={`/cms-preview/${key}/show/`}>Entry page</a>
+                    <a class="pv-btn" href={`/cms-preview/${key}/`}>Index page</a>
+                    <a class="pv-btn" href={`/cms-preview/${key}/empty/`}>Empty state</a>
+                  </div>
+                  <p class="pv-faint" style="margin:10px 0 0;">
+                    {(sampleEntries[key] ?? []).length} sample entries ·
+                    edit them in <span class="pv-code">src/cms/sample-entries.mjs</span>
+                  </p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <div class="pv-split">
+        <section class="pv-card">
+          <div class="pv-card__header">
+            <h2 class="pv-card__title">Your files — edit freely</h2>
+            <span class="pv-pill pv-pill--ready">live reload</span>
+          </div>
+          <div class="pv-card__body">
+            <ul class="pv-filelist">
+              <li><span class="pv-code">src/styles/cms.css</span><span>All styling for published pages</span></li>
+              <li><span class="pv-code">src/cms/CmsShowTemplate.astro</span><span>Entry page structure</span></li>
+              <li><span class="pv-code">src/cms/CmsIndexTemplate.astro</span><span>Listing page structure</span></li>
+              <li><span class="pv-code">src/cms/CmsShell.astro</span><span>Header, nav, footer, head tags</span></li>
+              <li><span class="pv-code">src/cms/collections.mjs</span><span>Collection keys, paths, and fields</span></li>
+              <li><span class="pv-code">src/cms/sample-entries.mjs</span><span>Sample content for this preview</span></li>
+              <li><span class="pv-code">src/consts.ts</span><span>Site title used in the chrome</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="pv-card">
+          <div class="pv-card__header">
+            <h2 class="pv-card__title">Generated output — never edit</h2>
+            <span class="pv-pill">overwritten by <span class="pv-code" style="margin-left:4px;">npm run build</span></span>
+          </div>
+          <div class="pv-card__body">
+            <ul class="pv-filelist">
+              <li><span class="pv-code">.aeo/cms/**</span><span>Final templates shipped to aeo.press</span></li>
+              <li><span class="pv-code">aeo-cms.json</span><span>Collection manifest, from collections.mjs</span></li>
+              <li><span class="pv-code">dist/**</span><span>Astro build output</span></li>
+            </ul>
+            <div class="pv-banner pv-banner--warning" style="margin-top:14px;">
+              <div>
+                <strong>Rule of thumb</strong>
+                If a file starts with a <span class="pv-code">GENERATED FILE</span>
+                banner, edit its source instead and rebuild.
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="pv-card">
+        <div class="pv-card__header">
+          <h2 class="pv-card__title">Template markers</h2>
+          <span class="pv-faint">aeo.press fills these server-side when entries publish</span>
+        </div>
+        <div class="pv-card__body">
+          <table class="pv-table">
+            <tbody>
+              <tr>
+                <th><span class="pv-code">&lt;!-- aeo:title --&gt;</span> <span class="pv-code">&lt;!-- aeo:summary --&gt;</span></th>
+                <td>Escaped entry text (also safe in attributes, e.g. meta description).</td>
+              </tr>
+              <tr>
+                <th><span class="pv-code">&lt;!-- aeo:published_at --&gt;</span></th>
+                <td>Escaped date, formatted like <em>July 12, 2026</em>.</td>
+              </tr>
+              <tr>
+                <th><span class="pv-code">&lt;!-- aeo:content --&gt;</span></th>
+                <td>
+                  Entry Markdown rendered to HTML; may end with a
+                  <span class="pv-code">nav.aeo-related</span> links block.
+                  <strong>Required</strong> in every show template.
+                </td>
+              </tr>
+              <tr>
+                <th><span class="pv-code">&lt;!-- aeo:entries --&gt;</span></th>
+                <td>
+                  <span class="pv-code">ul.entries &gt; li &gt; a + span.summary</span>,
+                  or <span class="pv-code">p.empty</span> when the collection is empty.
+                  <strong>Required</strong> in every index template.
+                </td>
+              </tr>
+              <tr>
+                <th><span class="pv-code">&lt;!-- aeo:collection_name --&gt;</span> <span class="pv-code">&lt;!-- aeo:collection_summary --&gt;</span></th>
+                <td>Escaped collection name and description.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="pv-card">
+        <div class="pv-card__header"><h2 class="pv-card__title">Ship it</h2></div>
+        <div class="pv-card__body pv-steps">
+          These previews use sample content; real entries are authored in the
+          aeo.press dashboard or via MCP after you deploy the templates.
+          <ol>
+            <li><span class="pv-code">npm run package</span> — builds <span class="pv-code">.aeo/cms/**</span> + <span class="pv-code">aeo-cms.json</span> and zips the deploy artifact.</li>
+            <li>Deploy via the aeopress MCP (<span class="pv-code">start_deploy</span> → upload → <span class="pv-code">finalize_deploy</span>).</li>
+            <li>Publish entries; aeo.press renders them with these templates.</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

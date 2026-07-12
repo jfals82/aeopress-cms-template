@@ -1,0 +1,227 @@
+/* preview.css — chrome for the local CMS preview hub only. Never shipped.
+   Matches the aeo.press dashboard design system (ink text, hairline borders,
+   cream surfaces, #2E7BFF accent, Outfit display / Inter body). */
+
+:root {
+  --pv-bg: #ffffff;
+  --pv-bg-subtle: #f6f5f4;
+  --pv-bg-hover: #f1f0ee;
+  --pv-fg: #1a1b1c;
+  --pv-fg-muted: #5b5c5d;
+  --pv-fg-faint: #8a8b8c;
+  --pv-border: #ebebeb;
+  --pv-border-strong: #dcdcda;
+  --pv-accent: #2e7bff;
+  --pv-accent-hover: #0058ef;
+  --pv-success: #1a7f43;
+  --pv-success-bg: #eef5f0;
+  --pv-warning: #8a5300;
+  --pv-warning-bg: #f7f1e8;
+  --pv-info: #0058ef;
+  --pv-info-bg: #eef2f8;
+  --pv-radius: 8px;
+  --pv-radius-lg: 12px;
+  --pv-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+  --pv-font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --pv-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --pv-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pv-bg: #0d0e10;
+    --pv-bg-subtle: #141517;
+    --pv-bg-hover: #1c1d20;
+    --pv-fg: #f2f2f1;
+    --pv-fg-muted: #a3a3a2;
+    --pv-fg-faint: #6e6f70;
+    --pv-border: #242527;
+    --pv-border-strong: #343538;
+    --pv-accent: #3a92ff;
+    --pv-accent-hover: #5aa6ff;
+    --pv-success: #6fc492;
+    --pv-success-bg: #11231a;
+    --pv-warning: #d9a552;
+    --pv-warning-bg: #241c10;
+    --pv-info: #7cb0ff;
+    --pv-info-bg: #0f1825;
+    --pv-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--pv-bg-subtle);
+  color: var(--pv-fg);
+  font-family: var(--pv-font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.pv-container {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pv-eyebrow {
+  color: var(--pv-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+h1, h2, h3 { font-family: var(--pv-font-display); letter-spacing: -0.01em; }
+
+.pv-masthead {
+  background: var(--pv-bg);
+  border: 1px solid var(--pv-border);
+  border-radius: var(--pv-radius-lg);
+  padding: 32px;
+}
+.pv-masthead h1 { margin: 0; font-size: 28px; }
+.pv-masthead p { color: var(--pv-fg-muted); margin: 8px 0 0; max-width: 640px; }
+
+.pv-banner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid var(--pv-border);
+  border-left: 3px solid var(--pv-info);
+  background: var(--pv-info-bg);
+  border-radius: var(--pv-radius);
+  padding: 12px 16px;
+}
+.pv-banner--warning { border-left-color: var(--pv-warning); background: var(--pv-warning-bg); }
+.pv-banner strong { display: block; margin-bottom: 2px; }
+
+.pv-card {
+  background: var(--pv-bg);
+  border: 1px solid var(--pv-border);
+  border-radius: var(--pv-radius-lg);
+  box-shadow: var(--pv-shadow);
+  overflow: hidden;
+}
+.pv-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--pv-border);
+}
+.pv-card__title { margin: 0; font-size: 16px; }
+.pv-card__body { padding: 20px; }
+
+.pv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.pv-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--pv-bg-hover);
+  border-bottom: 1px solid var(--pv-border);
+  overflow: hidden;
+}
+.pv-thumb iframe {
+  width: 200%;
+  height: 200%;
+  transform: scale(0.5);
+  transform-origin: top left;
+  border: 0;
+  pointer-events: none;
+}
+.pv-thumb a {
+  position: absolute;
+  inset: 0;
+}
+
+.pv-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--pv-border-strong);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  color: var(--pv-fg-muted);
+  background: var(--pv-bg);
+  white-space: nowrap;
+}
+.pv-pill--ready { color: var(--pv-success); background: var(--pv-success-bg); border-color: transparent; }
+.pv-pill--mono { font-family: var(--pv-font-mono); }
+
+.pv-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.pv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--pv-border-strong);
+  border-radius: var(--pv-radius);
+  background: var(--pv-bg);
+  color: var(--pv-fg);
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 130ms ease, border-color 130ms ease;
+}
+.pv-btn:hover { background: var(--pv-bg-hover); }
+.pv-btn--primary {
+  background: var(--pv-fg);
+  border-color: var(--pv-fg);
+  color: var(--pv-bg);
+}
+.pv-btn--primary:hover { opacity: 0.9; background: var(--pv-fg); }
+
+.pv-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pv-table th, .pv-table td {
+  text-align: left;
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--pv-border);
+  vertical-align: top;
+}
+.pv-table tr:last-child th, .pv-table tr:last-child td { border-bottom: 0; }
+.pv-table th { color: var(--pv-fg-muted); font-weight: 500; white-space: nowrap; }
+
+.pv-code {
+  font-family: var(--pv-font-mono);
+  font-size: 12px;
+  background: var(--pv-bg-subtle);
+  border: 1px solid var(--pv-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.pv-muted { color: var(--pv-fg-muted); }
+.pv-faint { color: var(--pv-fg-faint); font-size: 12px; }
+
+.pv-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 860px) { .pv-split { grid-template-columns: 1fr; } }
+
+.pv-filelist { list-style: none; margin: 0; padding: 0; }
+.pv-filelist li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--pv-border);
+}
+.pv-filelist li:last-child { border-bottom: 0; }
+.pv-filelist .pv-code { flex-shrink: 0; }
+.pv-filelist span:last-child { color: var(--pv-fg-muted); font-size: 13px; }
+
+.pv-steps { color: var(--pv-fg-muted); font-size: 13px; }
+.pv-steps ol { margin: 8px 0 0; padding-left: 20px; }
+.pv-steps li { margin-bottom: 4px; }

@@ -1,0 +1,24 @@
+---
+// Dev-only preview of a collection's entry (show) page, filled with sample
+// content exactly the way aeo.press fills the markers at publish time.
+import { marked } from "marked";
+import CmsShowTemplate from "../../../cms/CmsShowTemplate.astro";
+import { collections } from "../../../cms/collections.mjs";
+import { sampleEntries } from "../../../cms/sample-entries.mjs";
+import { formatPublishedAt, relatedSampleHtml } from "../../../cms/server-markup.mjs";
+
+export function getStaticPaths() {
+  return Object.keys(collections).map((key) => ({ params: { key } }));
+}
+
+const { key } = Astro.params;
+const entry = (sampleEntries[key] ?? [])[0];
+if (!entry) throw new Error(`No sample entries for collection "${key}" — add some in src/cms/sample-entries.mjs`);
+---
+
+<CmsShowTemplate
+  title={entry.title}
+  summary={entry.summary}
+  publishedAt={formatPublishedAt(entry.published_at)}
+  contentHtml={marked.parse(entry.content) + relatedSampleHtml()}
+/>

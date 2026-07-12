@@ -1,0 +1,15 @@
+---
+// Dev-only preview of a collection's index page with no published entries.
+import CmsIndexTemplate from "../../../cms/CmsIndexTemplate.astro";
+import { collections } from "../../../cms/collections.mjs";
+import { entriesHtml } from "../../../cms/server-markup.mjs";
+
+export function getStaticPaths() {
+  return Object.keys(collections).map((key) => ({ params: { key } }));
+}
+
+const { key } = Astro.params;
+const c = collections[key];
+---
+
+<CmsIndexTemplate name={c.name} summary={c.description} entriesHtml={entriesHtml([], c.path_pattern)} />

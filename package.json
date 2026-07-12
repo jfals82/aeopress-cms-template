@@ -1,0 +1,15 @@
+{
+  "name": "aeopress-cms-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/relocate-cms-templates.mjs",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "marked": "^15.0.0"
+  }
+}

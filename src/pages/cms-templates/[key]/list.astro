@@ -1,0 +1,16 @@
+---
+// Build-only page: renders the index template with aeo.press marker strings.
+// `npm run build` relocates the output to .aeo/cms/{key}/index.html.
+import CmsIndexTemplate from "../../../cms/CmsIndexTemplate.astro";
+import { collections } from "../../../cms/collections.mjs";
+
+export function getStaticPaths() {
+  return Object.keys(collections).map((key) => ({ params: { key } }));
+}
+---
+
+<CmsIndexTemplate
+  name="<!-- aeo:collection_name -->"
+  summary="<!-- aeo:collection_summary -->"
+  entriesHtml="<!-- aeo:entries -->"
+/>

@@ -1,0 +1,17 @@
+---
+// The collection listing (index) page layout. Edit the listing structure here.
+// aeo.press injects <ul class="entries">…</ul> (or <p class="empty">…) where
+// entriesHtml lands — style those classes in src/styles/cms.css.
+import CmsShell from "./CmsShell.astro";
+const { name, summary, entriesHtml } = Astro.props;
+---
+
+<CmsShell title={name} description={summary}>
+  <main class="cms-index">
+    <h1>{name}</h1>
+    <p class="cms-summary">{summary}</p>
+    <section class="cms-entries" aria-label="Entries">
+      <Fragment set:html={entriesHtml} />
+    </section>
+  </main>
+</CmsShell>

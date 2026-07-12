@@ -1,0 +1,21 @@
+---
+// The single-entry (show) page layout. Edit the entry structure here.
+//
+// Prop contract — shared by generation and preview:
+//   title / summary / publishedAt : plain text (Astro escapes them, exactly
+//                                   like aeo.press escapes those markers)
+//   contentHtml                   : raw HTML, rendered with set:html
+import CmsShell from "./CmsShell.astro";
+const { title, summary, publishedAt, contentHtml } = Astro.props;
+---
+
+<CmsShell title={title} description={summary}>
+  <main class="cms-show">
+    <article>
+      <h1>{title}</h1>
+      <p class="cms-summary">{summary}</p>
+      <p class="cms-byline"><time>{publishedAt}</time></p>
+      <div class="cms-content"><Fragment set:html={contentHtml} /></div>
+    </article>
+  </main>
+</CmsShell>

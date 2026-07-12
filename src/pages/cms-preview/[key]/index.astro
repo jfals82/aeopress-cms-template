@@ -1,0 +1,21 @@
+---
+// Dev-only preview of a collection's index page at /cms-preview/{key}/,
+// listing the sample entries with aeo.press's exact injected markup.
+import CmsIndexTemplate from "../../../cms/CmsIndexTemplate.astro";
+import { collections } from "../../../cms/collections.mjs";
+import { sampleEntries } from "../../../cms/sample-entries.mjs";
+import { entriesHtml } from "../../../cms/server-markup.mjs";
+
+export function getStaticPaths() {
+  return Object.keys(collections).map((key) => ({ params: { key } }));
+}
+
+const { key } = Astro.params;
+const c = collections[key];
+---
+
+<CmsIndexTemplate
+  name={c.name}
+  summary={c.description}
+  entriesHtml={entriesHtml(sampleEntries[key] ?? [], c.path_pattern)}
+/>
