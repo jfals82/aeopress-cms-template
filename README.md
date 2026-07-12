@@ -5,7 +5,7 @@ source files, watch every CMS page live-reload in a local preview, then build
 and deploy the templates aeo.press uses to render your published entries.
 
 ```sh
-npm create astro@latest -- --template OWNER/aeopress-cms-template my-cms-site
+npm create astro@latest -- --template jfals82/aeopress-cms-template my-cms-site
 cd my-cms-site
 npm install
 npm run dev
@@ -13,10 +13,8 @@ npm run dev
 
 Open **http://localhost:4321/** — the CMS preview hub is the entry point. It
 shows a live preview of every page aeo.press will publish, filled with sample
-content, and reloads as you edit.
-
-> Replace `OWNER` above with this repo's GitHub owner. You can also just
-> `git clone` or `npx degit` this repo.
+content, and reloads as you edit. You can also `git clone` or `npx degit` this
+repo directly.
 
 ## How it works
 
